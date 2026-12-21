@@ -1,6 +1,6 @@
 # Check one SFTP round trip before moving real files
 
-Nexus Shell team · Published October 4, 2026 · Updated October 27, 2026 · [中文](zh-CN/sftp-transfer-check.md) · [日本語](ja/sftp-transfer-check.md)
+Nexus Shell team · Published October 4, 2026 · Updated December 21, 2026 · [中文](zh-CN/sftp-transfer-check.md) · [日本語](ja/sftp-transfer-check.md)
 
 ## Text mode, line endings and the baseline
 
@@ -26,7 +26,7 @@ ZIP SHA-256: `8fb01dafb0893b5edad5b84929db8731a9d8f94bf42ac65d0acde9818786b544`.
 1. Extract into a fresh Mac folder. Retain this unchanged original as the baseline.
 2. Upload the whole extracted folder to a new disposable directory your server account owns. Include the hidden file; do not upload only the ZIP or use a live service directory.
 3. Download the remote folder to a different empty Mac directory. Do not merge with the original: leftover files can hide a missing download.
-4. In Mac Terminal type `cd` and a space, drag the downloaded folder into Terminal and press Return. Run `shasum -a 256 -c SHA256SUMS`. All five files should report `OK`, exit status 0. README.txt explains how to compare the manifest to the retained original; never regenerate your expected baseline from downloaded data.
+4. In Mac Terminal, type `cd` and a space. Drag the **downloaded folder** containing the five files into Terminal and press Return. Stop if that fails. Type `shasum -a 256 -c` and a space, then drag in `SHA256SUMS` from the **original folder retained on the Mac** and press Return. Expect five `OK` results and exit status 0. A changed file can pass if checked against a correspondingly changed downloaded manifest.
 5. Verify required permissions separately. Remove only your disposable copies when finished; no cleanup command is provided.
 
 No remote shell is needed: checks run on the Mac after download, including for SFTP-only accounts. Matching hashes prove the five listed files' bytes, not permissions, ownership, ACLs, extra files, empty directories, symlinks, server identity, large-transfer or resume reliability. This tiny fixture is not a speed benchmark, GUI test or server compatibility certification. A manifest changed alongside the data cannot prove the expected original content.
