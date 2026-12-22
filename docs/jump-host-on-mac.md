@@ -59,7 +59,7 @@ Save the jump server as a connection. Create or edit the destination using the t
 
 This setup was checked in the released v1.7.7 connection-form source, not a fresh GUI or real-bastion test. A saved app connection is not a promise that arbitrary OpenSSH config, external agents, Teleport certificates, RouterOS file semantics or corporate MFA policies are interchangeable.
 
-Nexus Shell runs on Apple Silicon/macOS 14.2+. Personal non-commercial SSH has a free tier; SFTP and other Pro tools require Pro or an eligible trial. [Download and current website lifetime pricing](https://nexusshell.app/en/?utm_source=github-releases&utm_medium=repository&utm_campaign=jump_host_202609#pricing). The App Store offers lifetime and auto-renewing annual Pro, without Agent Bridge; purchases/data are managed separately. No new alignment price/date is announced here.
+Nexus Shell runs on Apple Silicon/macOS 14.2+. Personal non-commercial SSH has a free tier; SFTP and other Pro tools require Pro or an eligible trial. [Download and current website lifetime pricing](https://nexusshell.app/en/?utm_source=github-releases&utm_medium=repository&utm_campaign=jump_host_202609#pricing). The Mac App Store offers lifetime and auto-renewing annual Pro, without Agent Bridge; purchases/data are managed separately. [Check mobile access and store options](https://nexusshell.app/pricing.md).
 
 ## Reproduce the configuration check
 
