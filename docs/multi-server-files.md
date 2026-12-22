@@ -52,4 +52,6 @@ Nexus Shell requires an Apple Silicon Mac with macOS 14.2 or later. SFTP needs P
 - [Before migrating from WinSCP](https://nexusshell.app/en/guides/winscp-alternative-for-mac/#before-moving)
 - [When saving a remote file fails](sftp-write-permissions.md)
 
-Prefer Apple billing? The [Mac App Store edition](https://apps.apple.com/cn/app/nexus-shell/id6780150323?mt=12) offers lifetime Pro and an auto-renewing annual subscription. It has no Nexus Shell account or Agent Bridge. Purchases and data are managed separately; connections do not migrate automatically. Current channel prices differ; see the [website purchase card](https://nexusshell.app/en/#pricing) for its price and announced changes, and your regional App Store for store prices.
+The [Mac App Store version](https://nexusshell.app/pricing.md) offers lifetime Pro or an auto-renewing annual subscription at regional prices. You can buy through Apple without a Nexus Shell account. The two Mac editions manage purchases and data separately; connection profiles do not migrate automatically. Agent Bridge is only available on Mac via the website or Homebrew.
+
+Already have website Pro? On iPhone or iPad running iOS or iPadOS 26 or later, sign in with the same Nexus Shell account to unlock Pro without another purchase. This does not transfer connection profiles.

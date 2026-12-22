@@ -51,4 +51,6 @@ Nexus Shell 要求 Apple Silicon Mac、macOS 14.2 或以上。SFTP 需要 Pro �
 - [官网 Pro 价格](https://nexusshell.app/?utm_source=github-releases&utm_medium=repository&utm_campaign=multi_server_files_202609#pricing)
 - [保存远程文件失败的排查说明（英文）](../sftp-write-permissions.md)
 
-偏好 Apple 购买渠道的用户可以选择 [App Store 版](https://apps.apple.com/cn/app/nexus-shell/id6780150323?mt=12)，提供 lifetime 和自动续费年付。该版本不使用 Nexus Shell 账号，不包含 Agent Bridge；两渠道的购买和数据分别管理，连接配置不会自动迁移。目前价格不同，官网 lifetime 后续计划与 App Store lifetime 对齐，此处没有已确定的新金额或生效日期。
+[Mac App Store 版](https://nexusshell.app/pricing.md)提供买断和自动续费年付，价格以所在地区商店为准。它使用 Apple 账户，不需要 Nexus Shell 账号。两个 Mac 版本的购买和数据分开管理，连接配置不会自动迁移。Agent Bridge 仅限官网或 Homebrew 安装的 Mac 版。
+
+已购买官网 Pro？在 iPhone 或 iPad（iOS / iPadOS 26 及以上）登录同一 Nexus Shell 账号即可解锁，无需再次购买。解锁不会自动迁移连接配置。

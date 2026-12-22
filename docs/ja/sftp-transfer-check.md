@@ -62,6 +62,8 @@ ZIPのSHA-256：`8fb01dafb0893b5edad5b84929db8731a9d8f94bf42ac65d0acde9818786b54
 
 [最初の接続・アプリの試用確認](first-session.md)から続けられます。Nexus ShellのSFTPはProまたは有効な試用が必要です。公式サイト版の対象新規アカウントにはカード不要の一度限りの7日間試用があり、終了時の自動課金はありません。公式サイトProは永続買い切りのみです。[公式サイト版の料金](https://nexusshell.app/ja/?utm_source=github-releases&utm_medium=repository&utm_campaign=multi_server_files_202609#pricing)を確認してください。
 
-Apple経由の購入を希望する場合、[App Store版](https://apps.apple.com/cn/app/nexus-shell/id6780150323?mt=12)には永続Proと自動更新の年額プランがあります。Nexus ShellアカウントとAgent Bridgeはなく、公式サイト版とは購入とデータが別管理で、接続設定は自動移行されません。新しい価格や適用日はこの文書では告知しません。
+[Mac App Store版](https://nexusshell.app/pricing.md)は買い切りまたは自動更新の年額プランを選べます。価格はお住まいの地域のストアでご確認ください。Apple Accountを使用し、Nexus Shellアカウントは不要です。Macの公式サイト版とは購入とデータが別管理で、接続設定は自動移行されません。Agent Bridgeは公式サイトまたはHomebrewから入手したMac版専用です。
+
+公式サイトでProを購入済みの場合、iPhone・iPad（iOS・iPadOS 26以降）では同じNexus Shellアカウントでサインインすると、追加購入なしでProを利用できます。
 
 参考：[OpenSSH sftpの公式マニュアル](https://man.openbsd.org/sftp)。CLIとGUIの設定互換性やファイル操作の完全一致は保証しません。

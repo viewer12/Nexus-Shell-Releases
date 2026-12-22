@@ -48,7 +48,11 @@ Nexus Shell 1.7.7 external editing writes a temporary sibling before replacing t
 
 For the visible editing-session and conflict workflow, use the [Mac remote-editing walkthrough](https://nexusshell.app/en/guides/edit-remote-file-macos-sftp/?utm_source=github-releases&utm_medium=repository&utm_campaign=sftp_write_202609#save-fails).
 
-Nexus Shell requires Apple Silicon and macOS 14.2+. SFTP/external editing requires Pro or an eligible trial. Website Pro is lifetime-only; eligible website registrations receive a seven-day trial without a card or automatic renewal. The App Store separately offers lifetime Pro and auto-renewing annual Pro, with no Nexus account or Agent Bridge. Purchases/data are separate and connections do not migrate automatically. Current choices are explained in the [download guide](https://nexusshell.app/.well-known/agent-skills/download.md).
+**Using SFTP on Mac?** Nexus Shell requires Apple Silicon and macOS 14.2 or later. SFTP and external editing require Pro or an eligible trial. [Website Pro](https://nexusshell.app/en/#pricing) is a one-time US$24.99 purchase. Eligible new website accounts receive a seven-day trial without a card or automatic renewal. [Check your first session](first-session.md) before retrying the edit.
+
+The [Mac App Store version](https://nexusshell.app/pricing.md) offers lifetime Pro or an auto-renewing annual subscription at regional prices. You can buy through Apple without a Nexus Shell account. The two Mac editions manage purchases and data separately; connection profiles do not migrate automatically. Agent Bridge is only available on Mac via the website or Homebrew.
+
+Already have website Pro? On iPhone or iPad running iOS or iPadOS 26 or later, sign in with the same Nexus Shell account to unlock Pro without another purchase. This does not transfer connection profiles.
 
 ## Sources and scope
 
