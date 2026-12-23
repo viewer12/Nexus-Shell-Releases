@@ -1,6 +1,6 @@
 # Reach an internal SSH server through a jump host on Mac
 
-By the Nexus Shell developer · September 30, 2026
+By the Nexus Shell developer · September 30, 2026 · Import checks updated December 23, 2026
 
 A jump host carries the connection to the target; it is not the target's login account. Keep the bastion and destination host, user, port and key separate. Test this route only on systems you are authorized to access. An SSH policy that disallows forwarding cannot be bypassed by choosing another GUI client.
 
@@ -39,6 +39,19 @@ ssh -G -F ./nexus-jump-example.conf example-target
 
 Check hostname, user, port, identityfile, identitiesonly, forwardagent and proxyjump. A target's IdentityFile does not configure the jump host's identity. `-G` evaluates settings and exits, not a successful login. Only evaluate trusted configs: `Match exec` can run local commands. This standalone file has no Include or Match rules.
 
+## Why do both aliases show the same user or port?
+
+If both aliases unexpectedly resolve to the same account or port, look for an earlier matching block such as `Host *`. OpenSSH takes the first matching value for `User` and `Port`. In a disposable copy, try putting those defaults after the specific aliases. Keep the original intact.
+
+We evaluated the same example with a wildcard block setting `User fallback`, `Port 22` and one additional `IdentityFile`. Only the block order changed.
+
+| Order | Jump user : port | Target user : port | Identity files per alias |
+| --- | --- | --- | --- |
+| Defaults first | fallback : 22 | fallback : 22 | 2 |
+| Defaults last | gateway : 2222 | developer : 2200 | 2 |
+
+**Check every `IdentityFile` line.** Unlike the user and port, multiple identity paths can accumulate, even with `IdentitiesOnly yes`. Moving the wildcard block does not remove an extra key. If a key belongs to only one alias, scope it to that alias in your test copy and check both outputs again. A configured path does not mean the key exists or was accepted.
+
 After replacing and reviewing the placeholders, connect with `ssh -v -F ./nexus-jump-example.conf example-target`. Verify each host fingerprint through a trusted source before accepting it. Exit the session after the intended check. Do not share unredacted verbose logs.
 
 ## Identify the failing stage
@@ -55,7 +68,11 @@ Do not infer a SELinux problem from this text alone, raise authentication limits
 
 ## Keep the approved route in Nexus Shell
 
-Save the jump server as a connection. Create or edit the destination using the target's own host, port and account, select **Network Routing → Via jump host**, choose the saved jump connection and review the route preview. Test terminal access first, then verify a small authorized file task separately.
+**Importing an existing setup?** In the [Mac website or Homebrew release 1.10.0](https://github.com/viewer12/Nexus-Shell-Releases/releases/tag/v1.10.0), use **Connections → Import** for hosts, keys and jump hosts from `~/.ssh/config`. The standalone example above is not that file. Compare the two saved connections with the effective settings of your own trusted configuration: host, user, port and intended identity for each, then the target's jump selection. Resolve differences before connecting. The OpenSSH test does not verify how the app interprets every directive.
+
+**Setting it up manually?** Save the jump server as a connection. Create or edit the destination using the target's own host, port and account, select **Network Routing → Via jump host**, choose the saved jump connection and review the route preview.
+
+In either case, start a terminal on the intended target, confirm its identity and run a read-only check such as `uptime`. Then [verify a small authorized file transfer](sftp-transfer-check.md) separately if you need SFTP.
 
 This setup was checked in the released v1.7.7 connection-form source, not a fresh GUI or real-bastion test. A saved app connection is not a promise that arbitrary OpenSSH config, external agents, Teleport certificates, RouterOS file semantics or corporate MFA policies are interchangeable.
 
@@ -63,6 +80,6 @@ Nexus Shell runs on Apple Silicon/macOS 14.2+. Personal non-commercial SSH has a
 
 ## Reproduce the configuration check
 
-Review and run [verify-jump-host-config.mjs](../examples/verify-jump-host-config.mjs) with Node.js and OpenSSH: `node examples/verify-jump-host-config.mjs`. It creates a temporary config, uses documentation addresses and nonexistent key paths, evaluates both aliases with `ssh -G -F`, checks nine expectations, and removes only its temporary directory. It never reads your SSH config/keys, changes server policy, or opens a server session. [Recorded result](fixtures/jump-host-config-result.json).
+Review and run [verify-jump-host-config.mjs](../examples/verify-jump-host-config.mjs) with Node.js and OpenSSH: `node examples/verify-jump-host-config.mjs`. It evaluates a temporary config with documentation addresses and nonexistent keys using `ssh -G -F`, then removes the fixture. No server session or real credentials are needed. See the [original nine checks](fixtures/jump-host-config-result.json) and the [expanded 15 checks including both wildcard orders](fixtures/jump-host-defaults-result.json), run with OpenSSH 10.3p1. See also the OpenSSH rules for [option order](https://man.openbsd.org/ssh_config#DESCRIPTION) and [IdentityFile](https://man.openbsd.org/ssh_config#IdentityFile).
 
 Sources: [OpenSSH ProxyJump and per-host configuration](https://man.openbsd.org/ssh_config#ProxyJump), [OpenSSH forwarding controls](https://man.openbsd.org/sshd_config#AllowTcpForwarding). For other failures, use the [Mac connection checklist](https://nexusshell.app/en/guides/fix-mac-ssh-no-route-to-host/?utm_source=github-releases&utm_medium=repository&utm_campaign=jump_host_202609#connecting-through-a-jump-host).

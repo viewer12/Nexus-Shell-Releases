@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-23T00:05:52.041Z",
+  "scope": "Isolated ssh -G configuration evaluation; no server, credentials, network session or app GUI test",
+  "checks": [
+    "jump endpoint/account/port",
+    "target endpoint/account/port",
+    "target selects jump alias",
+    "jump key selection",
+    "target key selection",
+    "explicit key selection",
+    "no agent forwarding",
+    "no external agent",
+    "host verification retained",
+    "lab-jump defaults first",
+    "lab-jump defaults last",
+    "lab-jump extra identity in both orders",
+    "lab-target defaults first",
+    "lab-target defaults last",
+    "lab-target extra identity in both orders"
+  ],
+  "passed": 15,
+  "first": [
+    {
+      "alias": "lab-jump",
+      "user": "fallback",
+      "port": "22",
+      "identityfile": [
+        "/nonexistent/nexus-example-default-key",
+        "/nonexistent/nexus-example-jump-key"
+      ]
+    },
+    {
+      "alias": "lab-target",
+      "user": "fallback",
+      "port": "22",
+      "identityfile": [
+        "/nonexistent/nexus-example-default-key",
+        "/nonexistent/nexus-example-target-key"
+      ]
+    }
+  ],
+  "last": [
+    {
+      "alias": "lab-jump",
+      "user": "gateway",
+      "port": "2222",
+      "identityfile": [
+        "/nonexistent/nexus-example-jump-key",
+        "/nonexistent/nexus-example-default-key"
+      ]
+    },
+    {
+      "alias": "lab-target",
+      "user": "developer",
+      "port": "2200",
+      "identityfile": [
+        "/nonexistent/nexus-example-target-key",
+        "/nonexistent/nexus-example-default-key"
+      ]
+    }
+  ]
+}
