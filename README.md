@@ -1,5 +1,7 @@
 # Nexus Shell
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-viewer12-nexus-shell-releases-faa8c815/badge.svg)](https://www.tensorblock.co/mcp/servers/github-viewer12-nexus-shell-releases-faa8c815)
+
 [Nexus Shell](https://nexusshell.app/) is a native macOS SSH client for managing server connections, terminal sessions, files, containers, and monitoring from one app.
 
 This repository hosts signed and notarized Nexus Shell releases. Nexus Shell is also available on the [Mac App Store](https://apps.apple.com/cn/app/nexus-shell/id6780150323?mt=12).
