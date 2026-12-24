@@ -4,6 +4,16 @@ Nexus Shell 团队 · 2026年10月5日 · [English](../first-session.md)
 
 2026年10月8日新增：[日本語](../ja/first-session.md) · [한국어](../ko/first-session.md)。
 
+## iPhone 或 iPad：通过 SSH 查看服务器状态
+
+[获取移动版](https://nexusshell.app/?utm_source=github-releases&utm_medium=repository&utm_campaign=first_session_202610#mobile)（需 iOS 或 iPadOS 26 及以上）。已购买**官网 Pro**？用同一 Nexus Shell 账号登录即可解锁。解锁不会自动迁移连接配置，也不等于登录服务器。
+
+1. 选择一台你有权管理的 Linux 服务器，输入主机地址、SSH 端口和用户名，使用管理员提供的认证方式。
+2. 首次信任主机密钥前，与云服务商控制台等可信来源提供的指纹核对。不一致就停止连接。
+3. 运行 `hostname`，核对主机名后再运行 `uptime`。看到预期主机名和当前运行时长，说明会话可用。iPad 可用外接键盘，也可用屏幕键盘上方的辅助键。
+
+## Mac：官网或 Homebrew 版
+
 应用登录步骤适用于**官网 / Homebrew 版**，按v1.7.9发布源码核对。需要Apple Silicon Mac、macOS 14.2以上，以及你有权访问的服务器。安装客户端不会附赠VPS或服务器账号。
 
 ## 在应用中完成账号登录

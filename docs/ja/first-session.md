@@ -2,6 +2,16 @@
 
 Nexus Shell チーム · 2026年10月8日 · [English](../first-session.md) · [中文](../zh-CN/first-session.md) · [한국어](../ko/first-session.md)
 
+## iPhone・iPad：SSH でサーバーの稼働状況を確認する
+
+[モバイル版を入手](https://nexusshell.app/ja/?utm_source=github-releases&utm_medium=repository&utm_campaign=first_session_202610#mobile)（iOS／iPadOS 26 以降）。**公式サイトで Pro を購入済み**なら、同じ Nexus Shell アカウントでサインインすると利用できます。接続設定の自動移行やサーバーへのログインは行われません。
+
+1. 管理権限のある Linux サーバーのホスト名、SSH ポート、ユーザー名を入力し、管理者が指定した認証方法を使います。
+2. 初めてホスト鍵を信頼する前に、クラウド事業者の管理画面など信頼できる情報源とフィンガープリントを照合します。一致しなければ接続を中止します。
+3. `hostname` で接続先を確認し、`uptime` で稼働時間を取得できれば、最初の確認は完了です。iPad では外付けキーボードや画面キーボード上部の補助キーも使えます。
+
+## Mac：公式サイト版・Homebrew 版
+
 ログイン手順は**公式サイト / Homebrew版 v1.7.9**が対象です。Apple Silicon Mac、macOS 14.2以降、アクセス権のあるサーバーが必要です。アプリにVPSやサーバーアカウントは付属しません。
 
 ## アプリからサインインする

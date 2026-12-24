@@ -4,6 +4,16 @@ Nexus Shell team · October 5, 2026 · [中文](zh-CN/first-session.md)
 
 Japanese and Korean editions added October 8, 2026: [日本語](ja/first-session.md) · [한국어](ko/first-session.md).
 
+## iPhone or iPad: check a server over SSH
+
+[Get the mobile app](https://nexusshell.app/en/?utm_source=github-releases&utm_medium=repository&utm_campaign=first_session_202610#mobile) (iOS or iPadOS 26 or later). Already have **website Pro**? Sign in with the same Nexus Shell account to unlock it. This does not automatically transfer connection profiles or sign you in to a server.
+
+1. For a Linux server you manage, enter its host, SSH port and username. Use the authentication method your administrator provided.
+2. Before trusting a new host key, compare its fingerprint with a trusted source such as your provider’s console. Stop if it differs.
+3. Run `hostname` and check the name against the intended server, then run `uptime`. Seeing the expected name and a current uptime reading confirms the session works. On iPad, use a hardware keyboard or the extra keys above the onscreen keyboard.
+
+## Mac: website or Homebrew edition
+
 For the **website / Homebrew edition**, checked against release v1.7.9. You need an Apple Silicon Mac running macOS 14.2 or later and a server you are authorized to access. Installing a client does not provide a VPS or server account.
 
 ## Finish signing in inside the app

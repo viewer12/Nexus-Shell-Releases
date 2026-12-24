@@ -2,6 +2,16 @@
 
 Nexus Shell 팀 · 2026년 10월 8일 · 파일 작업 안내 갱신: 2026년 10월 15일 · [English](../first-session.md) · [中文](../zh-CN/first-session.md) · [日本語](../ja/first-session.md)
 
+## iPhone 또는 iPad: SSH로 서버 상태 확인하기
+
+[모바일 앱 받기](https://nexusshell.app/ko/?utm_source=github-releases&utm_medium=repository&utm_campaign=first_session_202610#mobile) (iOS 또는 iPadOS 26 이상). **공식 웹사이트에서 Pro를 구매**했다면 같은 Nexus Shell 계정으로 로그인해 사용하세요. 연결 설정이 자동으로 이전되거나 서버에 자동으로 로그인되지는 않습니다.
+
+1. 관리 권한이 있는 Linux 서버의 호스트 주소, SSH 포트, 사용자 이름을 입력하고 관리자가 안내한 인증 방식을 사용하세요.
+2. 처음 호스트 키를 신뢰하기 전에 클라우드 서비스 관리 콘솔 등 신뢰할 수 있는 출처와 지문을 대조하세요. 다르면 연결을 중단하세요.
+3. `hostname`으로 대상 서버가 맞는지 확인한 뒤 `uptime`으로 가동 시간을 확인하면 첫 작업이 끝납니다. iPad에서는 외장 키보드나 화면 키보드 위의 보조 키도 사용할 수 있습니다.
+
+## Mac: 공식 웹사이트 또는 Homebrew 버전
+
 로그인 단계는 **웹사이트 / Homebrew 버전 v1.7.9**를 기준으로 합니다. Apple Silicon Mac, macOS 14.2 이상, 접근 권한이 있는 서버가 필요합니다. 앱에 VPS나 서버 계정이 포함되는 것은 아닙니다.
 
 ## 앱에서 로그인 완료하기
