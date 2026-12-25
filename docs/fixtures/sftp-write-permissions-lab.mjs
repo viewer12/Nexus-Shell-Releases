@@ -15,8 +15,9 @@ const labDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nexus-sftp-permissions-'))
 fs.chmodSync(labDir, 0o700);
 const siteDir = path.join(labDir, 'site');
 const file = name => path.join(labDir, name);
-function transfer(label, command, succeeds) {
-  const result = spawnSync('/usr/bin/sftp', ['-D', server, '-b', '-'], {
+function transfer(label, command, succeeds, {readOnly = false} = {}) {
+  const serverCommand = readOnly ? server + ' -R' : server;
+  const result = spawnSync('/usr/bin/sftp', ['-D', serverCommand, '-b', '-'], {
     cwd: labDir, input: command + '\n', encoding: 'utf8', timeout: 10000,
     env: {...process.env, LC_ALL: 'C'},
   });
@@ -56,6 +57,24 @@ try {
   transfer('replace via rename after restoring parent write', 'rename site/staged.txt site/existing.txt', true);
   assert.equal(fs.readFileSync(file('site/existing.txt'), 'utf8'), 'staged test content\n');
   console.log('PASS: file write access does not establish create/rename access in its parent.');
+
+  // Hold both file and parent modes constant; change only local server policy.
+  const target = file('site/existing.txt');
+  const checkModes = () => {
+    assert.equal(fs.statSync(siteDir).mode & 0o777, 0o700);
+    assert.equal(fs.statSync(target).mode & 0o777, 0o600);
+  };
+  checkModes();
+  transfer('read with read-only server', 'get site/existing.txt read-back.txt', true, {readOnly: true});
+  assert.equal(fs.readFileSync(file('read-back.txt'), 'utf8'), 'staged test content\n');
+  const overwrite = 'put upload.txt site/existing.txt';
+  transfer('read-only server denies overwrite', overwrite, false, {readOnly: true});
+  assert.equal(fs.readFileSync(target, 'utf8'), 'staged test content\n');
+  checkModes();
+  transfer('same overwrite with default server', overwrite, true);
+  assert.equal(fs.readFileSync(target, 'utf8'), 'new test content\n');
+  checkModes();
+  console.log('PASS: a read-only SFTP policy can deny a write even when both modes allow it.');
 } finally {
   if (fs.existsSync(siteDir)) fs.chmodSync(siteDir, 0o700);
   // labDir comes only from mkdtemp above, never from user input or an env path target.
