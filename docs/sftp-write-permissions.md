@@ -1,6 +1,6 @@
 # SSH connects, but saving a remote file fails
 
-Updated September 24, 2026. For Mac users making a focused edit on a VPS or a hosted website.
+Updated December 25, 2026. For Mac users making a focused edit on a VPS or a hosted website.
 
 If you can list and read the target over SFTP but cannot save it, first check the account, path and failed operation. A working SSH login proves neither file-write permission nor permission to create and rename a temporary sibling. A GUI client does not elevate the remote account.
 
@@ -11,6 +11,7 @@ If you can list and read the target over SFTP but cannot save it, first check th
 | `Permission denied (publickey)` before a file listing | Authentication: compare the destination, port, username and selected key. |
 | Listing works, creating a file fails | The actual SFTP path, parent directory ownership/permissions, ACLs and any read-only restriction. |
 | Overwriting an existing writable file works, but saving through an editor fails | The editor may create a sibling and rename it over the target. Check directory create/rename rights, not just the file mode. |
+| Downloads work, but even overwriting a disposable file you own fails despite writable modes | Ask whether this account or path is read-only over SFTP. File modes alone cannot answer that question. |
 | `Failure` with no specific reason | Keep the exact error; check quota, free blocks/inodes, read-only mounts and the server's supported operations. It is not proof of a permissions error. |
 | The file changed since editing began | Resolve the content conflict before retrying; do not treat it as an authentication problem. |
 
@@ -32,13 +33,26 @@ On September 24 we ran OpenSSH 10.3p1's SFTP client directly against the Mac's l
 
 This demonstrates a filesystem distinction, not a universal diagnosis. Server ACLs, sticky directories, read-only mounts and SFTP policies can add further restrictions.
 
+## Both modes allow writes. Why does SFTP still say “Permission denied”?
+
+On December 25 we kept the test account, parent directory (0700), file (0600) and upload command the same. Only the local OpenSSH server policy changed.
+
+| Server policy | What happened to the same test file |
+| --- | --- |
+| Read-only (`sftp-server -R`) | Download succeeded. Overwrite returned permission denied, and the original contents stayed intact. |
+| Default | The same overwrite succeeded. We read back the replacement contents and verified that both modes stayed unchanged. |
+
+Use existing transfer results or a disposable file in an approved test folder, never a live configuration. If only editor saves fail, ask about creating and renaming a temporary file. If even a direct overwrite fails, ask the host: “Is this SFTP account allowed to write in this directory? Which path should I use?” Include the failed operation and a redacted error. Don't loosen permissions to diagnose a policy you haven't verified.
+
+## Reproduce the checks locally
+
 The [complete local experiment](fixtures/sftp-write-permissions-lab.mjs) has no dependencies beyond Node.js and macOS OpenSSH. After inspecting the source, run:
 
 ```sh
 node docs/fixtures/sftp-write-permissions-lab.mjs
 ```
 
-It uses `sftp -D`, so it opens no network connection and uses no SSH keys, passwords or authentication agent. It creates a private temporary fixture, asserts all six transfer outcomes and removes only that fixture. Run without sudo. Tested with Node.js 25.6.1 on Darwin 27.0.0; other environments are not verified. This is not a Nexus Shell GUI test or a test of your hosting provider.
+It uses `sftp -D`, so it opens no network connection and uses no SSH keys, passwords or authentication agent. It creates a private temporary fixture, asserts all nine transfer outcomes and removes only that fixture. Run without sudo. Tested with Node.js 25.6.1 on Darwin 27.0.0; other environments are not verified. This is not a Nexus Shell GUI test or a test of your hosting provider.
 
 ## Finish one safe edit
 
@@ -55,6 +69,8 @@ The [Mac App Store version](https://nexusshell.app/pricing.md) offers lifetime P
 Already have website Pro? On iPhone or iPad running iOS or iPadOS 26 or later, sign in with the same Nexus Shell account to unlock Pro without another purchase. This does not transfer connection profiles.
 
 ## Sources and scope
+
+- [OpenSSH sftp-server manual](https://man.openbsd.org/sftp-server.8): the server's read-only mode. The `-R` option here belongs to the server, not the client.
 
 - [OpenSSH sftp manual](https://man.openbsd.org/sftp.1): direct local server mode and batch failure handling.
 - [OpenBSD rename manual](https://man.openbsd.org/rename.2): directory write/search permission and other failure conditions.
