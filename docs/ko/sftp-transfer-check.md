@@ -1,6 +1,6 @@
 # Mac SFTP 업로드 후 파일과 저장 경로 확인하기
 
-Nexus Shell 팀 · 2026년 10월 15일 · 수정 2026년 12월 21일 · [English](../sftp-transfer-check.md) · [中文](../zh-CN/sftp-transfer-check.md) · [日本語](../ja/sftp-transfer-check.md)
+Nexus Shell 팀 · 2026년 10월 15일 · 수정 2026년 12월 26일 · [English](../sftp-transfer-check.md) · [中文](../zh-CN/sftp-transfer-check.md) · [日本語](../ja/sftp-transfer-check.md)
 
 SFTP에 접속했거나 전송 완료 표시를 봤다고 해서 원하는 경로에 올바른 파일이 저장됐다고 단정할 수는 없습니다. 먼저 본인에게 쓰기 권한이 있는 새 테스트 디렉터리로 작은 파일을 올린 뒤, Mac의 **다른 빈 폴더**로 내려받아 원본과 비교하세요. 이 점검은 다른 SFTP 클라이언트에서도 가능하며 제품 구매가 필요하지 않습니다.
 
@@ -30,6 +30,12 @@ ZIP SHA-256: `8fb01dafb0893b5edad5b84929db8731a9d8f94bf42ac65d0acde9818786b544`.
 5. 권한·소유자·서비스의 설정 검사는 별도로 진행합니다. 정리할 때는 본인이 만든 테스트 사본만 대상으로 합니다.
 
 검증 명령은 Mac에서 실행하므로 서버 shell이 없는 SFTP 전용 계정에서도 사용할 수 있습니다. 다만 실제 전송 계정의 권한은 필요합니다.
+
+## 전송에 성공했는데 한 파일만 빠졌다면
+
+`.hidden-check.txt`만 누락되었다면 Mac에서 **Command + Shift + .** 을 눌러 숨김 파일을 표시하고 검사 대상에 포함하세요. 표시만으로 파일이 전송되지는 않습니다. 원격 테스트 폴더를 확인하세요(OpenSSH sftp에서는 `ls -a`). 파일이 없으면 업로드 대상과 경로를 확인하고, 있으면 해당 파일만 새 빈 폴더에 내려받아 원본과 비교하세요.
+
+[로컬 실험](../fixtures/sftp-dotfile-selection.json)에서 OpenSSH의 `get *`는 성공했지만 5개 중 4개만 일치했습니다. `get .hidden-check.txt`를 추가하면 5개 모두 일치했습니다. 민감한 정보가 있을 수 있으니 숨김 파일을 일괄 복사하지 마세요. Nexus Shell GUI를 테스트한 결과는 아닙니다.
 
 ## Terminal 대신 브라우저에서 검사하려면
 

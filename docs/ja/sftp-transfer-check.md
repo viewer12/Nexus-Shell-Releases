@@ -1,6 +1,6 @@
 # MacからSFTPで送る前に、保存先と往復転送を確認する
 
-Nexus Shellチーム · 公開2026年10月12日 · 更新2026年12月21日 · [English](../sftp-transfer-check.md) · [中文](../zh-CN/sftp-transfer-check.md)
+Nexus Shellチーム · 公開2026年10月12日 · 更新2026年12月26日 · [English](../sftp-transfer-check.md) · [中文](../zh-CN/sftp-transfer-check.md)
 
 ## 改行と元データを分けて確認する
 
@@ -43,6 +43,12 @@ ZIPのSHA-256：`8fb01dafb0893b5edad5b84929db8731a9d8f94bf42ac65d0acde9818786b54
 5. 必要な権限・所有者・サービスの構文チェックは別に確認します。片付けるときは、自分が作ったテストコピーだけを対象にしてください。
 
 リモートshellは不要です。確認はダウンロード後のMacで行うため、SFTP専用アカウントでも使えます。
+
+## SFTP が成功しても 1 ファイル足りないとき
+
+`.hidden-check.txt` だけが見つからない場合、Mac で **Command + Shift + .** を押し、隠しファイルも検査対象に含めます。表示を変えても転送はされません。リモートのテスト先を確認し（OpenSSH sftp では `ls -a`）、なければアップロード時の選択と場所を、あればそのファイルだけを別の空フォルダに取得して原本と照合します。
+
+[ローカル実験](../fixtures/sftp-dotfile-selection.json)では OpenSSH の `get *` は成功しても 4/5 件しか一致せず、`get .hidden-check.txt` を追加すると 5/5 件が一致しました。秘密情報を含む可能性があるため、隠しファイルを一括でコピーしないでください。Nexus Shell の GUI のテストではありません。
 
 ## ブラウザで確認したい場合
 
