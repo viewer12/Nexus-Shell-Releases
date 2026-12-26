@@ -1,0 +1,25 @@
+{
+  "transport": "local OpenSSH SFTP pipes",
+  "payloads": 5,
+  "cases": [
+    {
+      "commands": [
+        "get *"
+      ],
+      "exit": 0,
+      "matched": 4,
+      "missing": [
+        ".hidden-check.txt"
+      ]
+    },
+    {
+      "commands": [
+        "get *",
+        "get .hidden-check.txt"
+      ],
+      "exit": 0,
+      "matched": 5,
+      "missing": []
+    }
+  ]
+}

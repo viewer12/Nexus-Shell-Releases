@@ -1,6 +1,6 @@
 # 用无敏感文件检查一次 SFTP 往返传输
 
-Nexus Shell 团队 · 首发2026-10-04 · 更新2026-12-21 · [English](../sftp-transfer-check.md)
+Nexus Shell 团队 · 首发2026-10-04 · 更新2026-12-26 · [English](../sftp-transfer-check.md)
 
 ## 区分文本模式、换行与原始基准
 
@@ -29,6 +29,12 @@ ZIP SHA-256：`8fb01dafb0893b5edad5b84929db8731a9d8f94bf42ac65d0acde9818786b544`
 也可直接打开[浏览器本地校验工具](https://nexusshell.app/en/guides/winscp-alternative-for-mac/?utm_source=github-releases&utm_medium=repository&utm_campaign=multi_server_files_202609#transfer-check)，从单独下载回来的副本选中五个测试文件，不要选择原件或ZIP。Mac文件选择窗口按Command + Shift + .可显示隐藏文件。工具使用固定的原始SHA-256值，报告缺失、内容变化、无法读取或重名；不会以你选择的清单重新定义基准，也不会上传文件内容或哈希。额外文件（包括README和清单）不在校验范围，界面会注明。只选择合成测试文件，不选择私密文档。清除选择可移除结果；无JavaScript或浏览器不支持时继续使用上述终端命令。通过仅证明选中的五个文件字节一致，不改变前述限制。
 
 [生成脚本](../../examples/build-sftp-transfer-check.py)、[离线验证脚本](../../examples/verify-sftp-transfer-check.py)及[结果](../fixtures/sftp-transfer-check-result.json)公开可复现。六项检查覆盖正确副本、四种缺失/损坏，并说明额外文件不在命名文件清单的校验范围。这些离线检查不是 GUI 或真实服务器传输测试。
+
+## SFTP 提示成功，为什么只通过了四项？
+
+如果只缺 `.hidden-check.txt`，先在 Mac 下载目录按 **Command + Shift + .** 显示隐藏文件。文件已存在就把它选入检查器；显示隐藏文件本身不会补传。再检查远端测试目录（OpenSSH sftp 可用 `ls -a`）：远端也没有就核对上传选择和目录；远端有则按文件名下载到新的空目录，与保留的原件比对。
+
+[本机对照实验](../fixtures/sftp-dotfile-selection.json)中，OpenSSH 的 `get *` 返回成功，只匹配 4/5；再执行 `get .hidden-check.txt` 才是 5/5。不要批量复制所有点文件，里面可能有密钥或配置。[复现脚本](../../examples/sftp-dotfile-selection.mjs)仅用本机管道和固定测试包，不代表 Nexus Shell 图形界面的选择行为。
 
 ## 中断后续传：大小正确，不代表内容正确
 

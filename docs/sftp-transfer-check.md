@@ -1,6 +1,6 @@
 # Check one SFTP round trip before moving real files
 
-Nexus Shell team · Published October 4, 2026 · Updated December 21, 2026 · [中文](zh-CN/sftp-transfer-check.md) · [日本語](ja/sftp-transfer-check.md)
+Nexus Shell team · Published October 4, 2026 · Updated December 26, 2026 · [中文](zh-CN/sftp-transfer-check.md) · [日本語](ja/sftp-transfer-check.md)
 
 ## Text mode, line endings and the baseline
 
@@ -30,6 +30,16 @@ ZIP SHA-256: `8fb01dafb0893b5edad5b84929db8731a9d8f94bf42ac65d0acde9818786b544`.
 5. Verify required permissions separately. Remove only your disposable copies when finished; no cleanup command is provided.
 
 No remote shell is needed: checks run on the Mac after download, including for SFTP-only accounts. Matching hashes prove the five listed files' bytes, not permissions, ownership, ACLs, extra files, empty directories, symlinks, server identity, large-transfer or resume reliability. This tiny fixture is not a speed benchmark, GUI test or server compatibility certification. A manifest changed alongside the data cannot prove the expected original content.
+
+## SFTP succeeded but the hidden file is missing
+
+Did four of the five checks pass, with only `.hidden-check.txt` missing? Check selection before retrying the whole transfer:
+
+1. In the downloaded folder on the Mac, press **Command + Shift + .** to show hidden files. If the file is there, include it in the checker. Changing visibility does not transfer anything.
+2. In the disposable remote folder, check for that exact name (in [OpenSSH sftp](https://man.openbsd.org/sftp.1), use `ls -a`). If absent, check the upload selection and directory. If present, download the named file into a fresh test folder and compare against the retained original.
+3. In our local OpenSSH test, `get *` exited successfully with **4/5** matching payloads. Adding `get .hidden-check.txt` gave **5/5**, also with exit status 0. Success applies to the selected paths, not to the intended set. Never copy all dotfiles as a workaround: they may contain secrets.
+
+[Recorded result](fixtures/sftp-dotfile-selection.json) · [Reproduce](../examples/sftp-dotfile-selection.mjs) from the repository root on macOS with Node.js 20+: `node examples/sftp-dotfile-selection.mjs`. This uses the fixed ZIP and local pipes, not a network connection or the Nexus Shell GUI.
 
 ## Check in your browser instead
 

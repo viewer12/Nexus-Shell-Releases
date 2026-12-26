@@ -22,6 +22,8 @@ Do not upload private keys to online converters or support tickets. Creating a s
 4. For a one-file edit, follow the [external-editor/conflict workflow](https://nexusshell.app/en/guides/edit-remote-file-macos-sftp/?utm_source=github-releases&utm_medium=repository&utm_campaign=winscp_migration_202609). Upload-on-save is not directory synchronization or a replacement for deployment scripts.
 5. Keep the original Windows setup until the whole task, authentication route and permissions work.
 
+**Moving a folder?** A successful wildcard download can still omit a dotfile. Try the [five-file round trip](sftp-transfer-check.md) before retiring the Windows setup. If only `.hidden-check.txt` is missing, [check file selection on both sides](sftp-transfer-check.md#sftp-succeeded-but-the-hidden-file-is-missing) before changing permissions.
+
 ## Choose the appropriate edition
 
 Nexus Shell requires Apple Silicon and macOS14.2+. SFTP requires Pro or an eligible trial; basic personal, non-commercial SSH use is free. The website edition provides eligible new accounts a seven-day Pro trial without a card or automatic charge. [Website Pro](https://nexusshell.app/en/?utm_source=github-releases&utm_medium=repository&utm_campaign=winscp_migration_202609#pricing) is lifetime-only.
