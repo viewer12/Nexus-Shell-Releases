@@ -1,6 +1,6 @@
 # Reach an internal SSH server through a jump host on Mac
 
-By the Nexus Shell developer · September 30, 2026 · Import checks updated December 23, 2026
+By the Nexus Shell developer · September 30, 2026 · Route checks updated December 27, 2026
 
 A jump host carries the connection to the target; it is not the target's login account. Keep the bastion and destination host, user, port and key separate. Test this route only on systems you are authorized to access. An SSH policy that disallows forwarding cannot be bypassed by choosing another GUI client.
 
@@ -38,6 +38,28 @@ ssh -G -F ./nexus-jump-example.conf example-target
 ```
 
 Check hostname, user, port, identityfile, identitiesonly, forwardagent and proxyjump. A target's IdentityFile does not configure the jump host's identity. `-G` evaluates settings and exits, not a successful login. Only evaluate trusted configs: `Match exec` can run local commands. This standalone file has no Include or Match rules.
+
+## Why does the alias work but the IP loses the jump host?
+
+In the example above, `Host example-target` matches the name you type. `HostName` tells OpenSSH where that alias points. Typing the IP instead does not select the alias block just because both resolve to the same address.
+
+With the **unchanged sample** saved in a trusted directory, compare these local evaluations. Keep `-G` in all three commands; no login is needed.
+
+```sh
+ssh -G -F ./nexus-jump-example.conf example-target
+ssh -G -F ./nexus-jump-example.conf 198.51.100.20
+ssh -G -F ./nexus-jump-example.conf -p 2200 198.51.100.20
+```
+
+| Destination argument | Final address | Port | Jump host | Target key from the alias |
+| --- | --- | --- | --- | --- |
+| Alias | 198.51.100.20 | 2200 | example-jump | Selected |
+| IP | 198.51.100.20 | 22 | Not set | Not selected |
+| IP with the same port | 198.51.100.20 | 2200 | Not set | Not selected |
+
+**Matching the port alone does not restore the route.** If the approved route requires a bastion, stop before connecting. Compare the working alias with the saved destination in Nexus Shell: check the target account, port and key, then verify the selected jump connection in **Network Routing**. Do not change the server or copy a key to the bastion to fix a local selection mismatch.
+
+These results are for this sample, not every IP. Other matching rules can change the result. [Offline results](fixtures/jump-host-alias-result.json) use equivalent `lab-*` names and dummy key paths; they do not test an import or a live connection. See [OpenSSH Host matching](https://man.openbsd.org/ssh_config#Host).
 
 ## Why do both aliases show the same user or port?
 

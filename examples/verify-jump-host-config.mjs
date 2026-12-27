@@ -29,8 +29,8 @@ Host *
   StrictHostKeyChecking yes
 `;
  const save=text=>writeFileSync(config,text,{mode:0o600});
- const evaluate=alias=>{
-  const lines=execFileSync('ssh',['-G','-F',config,alias],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim().split('\n');
+ const evaluate=(alias,...options)=>{
+  const lines=execFileSync('ssh',['-G','-F',config,...options,alias],{encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim().split('\n');
   const result={identityfile:[]};
   for(const line of lines){
    const i=line.indexOf(' '),field=line.slice(0,i),value=line.slice(i+1);
@@ -52,6 +52,20 @@ Host *
  check('no agent forwarding',[jump.forwardagent,target.forwardagent],['no','no']);
  check('no external agent',[jump.identityagent,target.identityagent],['none','none']);
  check('host verification retained',[jump.stricthostkeychecking,target.stricthostkeychecking],['true','true']);
+ // Same config, same destination address. Only the SSH destination argument changes.
+ // Keep the fallback local username and default identity paths out of the report.
+ const route=({hostname,port,proxyjump,identityfile})=>({
+  hostname,port,proxyjump:proxyjump??'none',
+  selectsTargetKey:identityfile.includes('/nonexistent/nexus-example-target-key')
+ });
+ const routes={alias:route(target),address:route(evaluate(target.hostname))};
+ check('same final hostname',routes.address.hostname,routes.alias.hostname);
+ check('literal does not match target alias',routes.address.proxyjump,'none');
+ check('literal falls back to default port',routes.address.port,'22');
+ check('only alias selects target key',[routes.alias.selectsTargetKey,routes.address.selectsTargetKey],[true,false]);
+ routes.addressWithPort=route(evaluate(target.hostname,'-p',target.port));
+ check('matching port alone does not restore route or key',routes.addressWithPort,
+   {...routes.address,port:target.port});
  // Change only block order. Scalar defaults and extra identities behave differently.
  const extraKey='/nonexistent/nexus-example-default-key';
  const defaults=`Host *
@@ -76,5 +90,5 @@ Host *
     [first[i].identityfile,last[i].identityfile],
     [[extraKey,...base.identityfile],[...base.identityfile,extraKey]]);
  }
- console.log(JSON.stringify({date:new Date().toISOString(),scope:'Isolated ssh -G configuration evaluation; no server, credentials, network session or app GUI test',checks,passed:checks.length,first,last},null,2));
+ console.log(JSON.stringify({date:new Date().toISOString(),scope:'Isolated ssh -G configuration evaluation; no server, credentials, network session or app GUI test',checks,passed:checks.length,routes,first,last},null,2));
 }finally{rmSync(dir,{recursive:true,force:true});}
