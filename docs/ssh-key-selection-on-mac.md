@@ -14,6 +14,8 @@ ssh -G your-configured-alias | awk '$1 ~ /^(hostname|user|port|identityagent|ide
 
 Check the destination account, every `identityfile` entry and the selected agent. `ssh -G` prints evaluated configuration instead of opening a login session. Configuration can contain `Match exec`, which runs a local command during evaluation, so do not use a config copied from an untrusted source. Keep the output local; paths and host details can be sensitive even though this command does not print a private key.
 
+If Terminal uses an alias but the saved connection uses an IP, [compare the route and key before retrying](jump-host-on-mac.md#why-does-the-alias-work-but-the-ip-loses-the-jump-host). Matching the final address and port does not guarantee the same jump host or identity.
+
 ## Select a key for one host
 
 For a private key you already keep on disk, a specific host block can contain:
