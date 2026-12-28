@@ -2,7 +2,9 @@
 
 [Nexus Shell](https://nexusshell.app/) is a native macOS SSH client for managing server connections, terminal sessions, files, containers, and monitoring from one app.
 
-This repository hosts signed and notarized Nexus Shell releases. Nexus Shell is also available on the [Mac App Store](https://apps.apple.com/cn/app/nexus-shell/id6780150323?mt=12).
+This repository hosts signed and notarized **Mac** installers.
+
+**On iPhone or iPad?** [Get the mobile app](https://nexusshell.app/en/?utm_source=github-releases&utm_medium=repository&utm_campaign=first_session_202610#mobile) (iOS or iPadOS 26+) and [check your first SSH connection](docs/first-session.md#iphone-or-ipad-check-a-server-over-ssh). Website Pro unlocks the mobile app when you sign in with the same Nexus Shell account. This does not transfer server profiles or sign you in to a server. In-app offers vary by region.
 
 ## Choose your edition
 
@@ -12,7 +14,7 @@ This repository hosts signed and notarized Nexus Shell releases. Nexus Shell is 
 | Account | Nexus Shell account for Pro and website trial | Apple Account; no Nexus Shell account required |
 | Agent Bridge | Available | Not included |
 
-Purchases and data are managed separately between channels; connection profiles do not migrate automatically. See the [official edition comparison](https://nexusshell.app/en/?utm_source=github-releases&utm_medium=repository&utm_campaign=store_editions_202609#download-options) before purchasing.
+The two Mac editions manage purchases and data separately. Connection profiles do not migrate automatically. Prefer Apple billing? Open [other download options](https://nexusshell.app/en/?utm_source=github-releases&utm_medium=repository&utm_campaign=store_editions_202609#download-options) and select **Mac App Store** to check availability in your region.
 
 For the website edition, download the latest installer from [GitHub Releases](https://github.com/viewer12/Nexus-Shell-Releases/releases) or install with Homebrew:
 
@@ -48,8 +50,8 @@ Working with two servers? Follow the [multi-server file checklist](docs/multi-se
 
 ## Requirements
 
-- Apple Silicon Mac
-- macOS 14.2 or later
+- Mac installer: Apple Silicon and macOS 14.2 or later
+- Mobile app: iOS or iPadOS 26 or later
 
 ## Evaluating a Mac SSH client
 
