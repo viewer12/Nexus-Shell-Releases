@@ -51,6 +51,15 @@ Nexus Shell 团队 · 2026年10月5日 · [English](../first-session.md)
 
 保留原客户端，选择非关键服务器，填写主机地址、端口、远程用户名和支持的认证方式。Nexus账号不是服务器登录账号。首次或指纹变化时，通过服务商控制台或管理员独立核实后再信任；不要关闭主机身份校验来消除报错。
 
+**终端里一直用 SSH 别名？** Mac 官网或 Homebrew 版 v1.10.0 可在「连接 → 导入」从 `~/.ssh/config` 导入主机、密钥和跳板机。只在终端输入的参数不在文件里。若平常用 `ssh -p 2200 lab-web` 登录，请换成自己的别名和获准使用的端口，在本机对照下列输出。只检查可信配置，`Match exec` 可能执行本地命令。
+
+```sh
+ssh -G lab-web
+ssh -G -p 2200 lab-web
+```
+
+示例别名设置了 `Port 22`，第二条却显示 `port 2200`。请核对已保存连接的**目标主机**端口，不要改跳板机端口。再比对 `hostname`、`user` 和 `proxyjump`。`-G` 仅显示 OpenSSH 的配置，不能证明应用已正确导入或登录成功。
+
 运行`uptime`等只读命令，确认连接的是预期服务器。无法登录时按[连接检查清单](https://nexusshell.app/en/guides/fix-mac-ssh-no-route-to-host/?utm_source=github-releases&utm_medium=repository&utm_campaign=first_session_202610)分诊；不要假设OpenSSH别名、外部agent或其他客户端配置会自动迁移。
 
 - **文件：**用[临时SFTP测试包](sftp-transfer-check.md)，上传到自己有权限的新测试目录，下载到另一个空目录，与保留的原始清单比对。SSH成功不代表可写文件；外部编辑还有远程shell条件，参考[权限说明（英文）](../sftp-write-permissions.md)。
