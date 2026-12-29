@@ -51,6 +51,15 @@ Eligible new website accounts receive a one-time seven-day Pro trial without a c
 
 Keep your existing client and choose a non-critical server. Enter its host, port, remote username and supported authentication method. Your Nexus account is not your server login. Verify a new or changed fingerprint through your provider or administrator before trusting it; do not disable host verification to remove an error.
 
+**Already use an OpenSSH alias?** In the Mac website or Homebrew build v1.10.0, **Connections → Import** reads hosts, keys and jump hosts from `~/.ssh/config`. It cannot recover flags typed only in Terminal. If `ssh -p 2200 lab-web` works, compare these two commands locally. Substitute your own trusted alias and approved port. Only evaluate trusted configs: `Match exec` can run local commands.
+
+```sh
+ssh -G lab-web
+ssh -G -p 2200 lab-web
+```
+
+With `Port 22` in the example alias, the second command shows `port 2200`. Check the **target** port in the saved connection, not the bastion's port. Compare `hostname`, `user` and `proxyjump` too. `-G` shows OpenSSH settings, not an app import or a successful login.
+
 Run a harmless read-only command such as `uptime` and confirm the intended server. If login fails, use the [connection checklist](https://nexusshell.app/en/guides/fix-mac-ssh-no-route-to-host/?utm_source=github-releases&utm_medium=repository&utm_campaign=first_session_202610). Do not assume OpenSSH aliases, external agents or another client's configuration migrate automatically.
 
 - **Files:** use the [disposable SFTP test pack](sftp-transfer-check.md), upload to a new directory your account owns, download to another empty Mac directory, and verify against the original manifest. Successful SSH does not establish write permissions. External editing has additional remote-shell requirements; see [permission checks](sftp-write-permissions.md).
