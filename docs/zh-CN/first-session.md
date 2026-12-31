@@ -12,6 +12,19 @@ Nexus Shell 团队 · 2026年10月5日 · [English](../first-session.md)
 2. 首次信任主机密钥前，与云服务商控制台等可信来源提供的指纹核对。不一致就停止连接。
 3. 运行 `hostname`，核对主机名后再运行 `uptime`。看到预期主机名和当前运行时长，说明会话可用。iPad 可用外接键盘，也可用屏幕键盘上方的辅助键。
 
+<details>
+<summary>iPad 切换应用后，怎么找回原来的终端？</summary>
+
+iPadOS 可能暂停后台 SSH，重新连上不代表任务还在运行。正式操作前，可在装有 GNU Screen、使用 POSIX shell 的服务器上做一次演练。
+
+1. 用 `hostname`、`id -un` 和 `screen -ls` 核对主机、用户和会话。若 `ns-check` 未占用，运行 `screen -S ns-check`，在新提示符下输入 `NS_CHECK=still_here`。
+2. 按 **Ctrl+A**，松开后按 **d**，再切换应用。若 SSH 重连，先核对主机和用户。
+3. 运行 `screen -ls`。仅当能唯一确定自己的测试会话且它已分离时，运行 `screen -r ns-check`，再用 `echo "$NS_CHECK"` 检查是否输出 `still_here`。仅在确认是测试 shell 后输入 `exit`。
+
+没看到标记？先查会话和任务日志，不要直接重跑。Screen 不能找回在它之外启动的任务，也不能跨服务器重启保留会话。
+
+</details>
+
 ## Mac：官网或 Homebrew 版
 
 应用登录步骤适用于**官网 / Homebrew 版**，按v1.7.9发布源码核对。需要Apple Silicon Mac、macOS 14.2以上，以及你有权访问的服务器。安装客户端不会附赠VPS或服务器账号。

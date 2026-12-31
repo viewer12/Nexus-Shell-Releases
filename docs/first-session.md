@@ -12,6 +12,19 @@ Japanese and Korean editions added October 8, 2026: [日本語](ja/first-session
 2. Before trusting a new host key, compare its fingerprint with a trusted source such as your provider’s console. Stop if it differs.
 3. Run `hostname` and check the name against the intended server, then run `uptime`. Seeing the expected name and a current uptime reading confirms the session works. On iPad, use a hardware keyboard or the extra keys above the onscreen keyboard.
 
+<details>
+<summary>Switching apps on iPad? Test returning to the same shell</summary>
+
+iPadOS can pause SSH in the background. Reconnecting alone doesn’t restore a running job. Try this on the server with GNU Screen and a POSIX shell before starting real work.
+
+1. Check `hostname`, `id -un` and `screen -ls`. If `ns-check` is unused, run `screen -S ns-check`, then `NS_CHECK=still_here` at the new prompt.
+2. Press **Ctrl+A**, release, then press **d**. Switch apps. If SSH reconnects, verify the same host and user.
+3. Run `screen -ls`. Only if your test session is detached and unambiguous, run `screen -r ns-check`, then `echo "$NS_CHECK"`. Expect `still_here`. Type `exit` only in that test shell.
+
+No marker? Check the session and job logs before rerunning anything. Screen cannot recover a job started outside it or survive a server reboot.
+
+</details>
+
 ## Mac: website or Homebrew edition
 
 For the **website / Homebrew edition**, checked against release v1.7.9. You need an Apple Silicon Mac running macOS 14.2 or later and a server you are authorized to access. Installing a client does not provide a VPS or server account.
