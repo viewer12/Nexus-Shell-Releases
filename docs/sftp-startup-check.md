@@ -4,6 +4,19 @@ Nexus Shell team · October 19, 2026
 
 An SSH login and an SFTP file listing are separate checks. If SFTP closes immediately, identify the failing stage before changing file permissions. An EOF, a refused subsystem request and an implausibly large packet length are different evidence; none establishes that a different Mac client will fix the server.
 
+## Check the port before retrying
+
+If Terminal works but SFTP reports an unexpected **numeric hostname**, stop and check the destination. OpenSSH uses lowercase `-p` for the SSH port but **uppercase `-P` for the SFTP port**. In [sftp](https://man.openbsd.org/sftp), lowercase `-p` preserves file times and permissions. It does not consume a port number.
+
+| OpenSSH argument order (illustration only) | Host handed to SSH | Explicit port |
+| --- | --- | --- |
+| `-p 2200 example-target` | `2200` (wrong destination) | None |
+| `-P 2200 example-target` | `example-target` | 2200 |
+
+Do not try the wrong form against a network. [Reproduce both cases offline](../examples/verify-sftp-port.mjs) with `node examples/verify-sftp-port.mjs` (Node 20+, macOS OpenSSH). The test substitutes an argument printer for SSH; it checks parsing, not a login or Nexus Shell behavior.
+
+If your [jump-host alias](jump-host-on-mac.md#use-the-same-jump-route-for-sftp) already sets the correct port, keep the alias and omit the override. In Nexus Shell, compare the saved target, port and jump host with the working route before changing credentials or server settings.
+
 ## Match the observed stage
 
 | Observation | Next check |
