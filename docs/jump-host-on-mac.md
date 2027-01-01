@@ -84,9 +84,15 @@ After replacing and reviewing the placeholders, connect with `ssh -v -F ./nexus-
 | Jump login works; forwarding reports administratively prohibited | Administrator's effective forwarding policy, destination restrictions and any host security policy; do not disable them |
 | Forwarding reports refused/timeout/no route | Bastion-to-target address, port, listener and network path; a direct Mac TCP probe is not equivalent |
 | Target rejects the public key | The destination account and identity selection, separately from bastion credentials |
-| Target terminal opens but SFTP fails | Target subsystem, file permissions and the client's file-transfer settings |
+| Target terminal opens but SFTP fails | [Check the SFTP destination and port](sftp-startup-check.md#check-the-port-before-retrying), then the target subsystem. Investigate file permissions only after the listing or file request starts. |
 
 Do not infer a SELinux problem from this text alone, raise authentication limits, turn off host-key checking, or open the target SSH port to the world as a default repair. A successful bastion login is not proof that direct-tcpip forwarding or target login is allowed.
+
+## Use the same jump route for SFTP
+
+With the reviewed, **personalized** config above, run `sftp -F ./nexus-jump-example.conf example-target` from your Mac. The alias already sets the target port (2200 in the sample) and selects the jump host (2222). Do not substitute the jump port for the target port. If you normally specify a port on the command line, SSH uses `-p` but SFTP uses **`-P`**.
+
+Verify both host fingerprints before accepting new keys. At the `sftp>` prompt, try `pwd`, then `ls` in an authorized directory and `bye`. A listing tests read access, not permission to upload. No file transfer is needed for this check.
 
 ## Keep the approved route in Nexus Shell
 
