@@ -26,6 +26,28 @@ Do not delete Docker's directories, blindly prune volumes, or truncate a databas
 
 The commands inspect state, but their output can reveal hostnames, paths and image names. Review before sharing. This document has not reproduced disk exhaustion on a customer server and does not prescribe a universal disk size or automatic resize.
 
+## Which filesystem backs a nested container path?
+
+If a write to `/data/cache/index.db` fails, checking free space on the disk behind `/data` can miss the problem. On the authorized daemon host, inspect just the container's mounts (replace `your-container`; keep paths private):
+
+```sh
+docker inspect --type container --format '{{json .Mounts}}' your-container
+```
+
+Use the resolved path **inside the container**. Match a destination exactly or at a directory boundary, then choose the deepest match, regardless of listing order. Suppose `/data` binds to `/srv/app`, `/data/cache` binds to `/mnt/fast`, and the two additional mounts below are present:
+
+| Failed path | Where to check |
+| --- | --- |
+| `/data/cache/index.db` | `/mnt/fast/index.db` on the daemon host, not the parent bind. |
+| `/data/cache-old/index.db` | `/srv/app/cache-old/index.db`. The hyphen is not a directory boundary. |
+| `/data/cache/tmp/part` with tmpfs at `/data/cache/tmp` | Check that tmpfs and its limit inside the container, not the bind disk. |
+| `/data/uploads/photo.jpg` with a volume at `/data/uploads` | Identify the volume and driver. Don't infer a host path from the parent bind. |
+| `/database/index.db` | None of these mounts matches. Check the actual container filesystem and writable layer. |
+
+For a bind, check the mapped file or its nearest existing parent on the **daemon host**, e.g. `df -h -- /mnt/fast` and `df -i -- /mnt/fast`. Symlinks or additional submounts can change the answer; verify the effective mount inside the container before acting.
+
+[Try seven offline examples](../examples/check-docker-mounts.mjs) with `node examples/check-docker-mounts.mjs` from the repository root. No server connection required. See Docker's [bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) and [storage types](https://docs.docker.com/engine/storage/).
+
 ## Continue from your Mac
 
 Nexus Shell combines terminal, Docker inspection, monitoring and SFTP for repeated server maintenance. It is not an automatic storage-cleanup or hypervisor-management tool. Apple Silicon and macOS 14.2+ are required; Docker, monitoring and SFTP need Pro or an eligible trial. Basic SSH is free for personal, non-commercial use.
